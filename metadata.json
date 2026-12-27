@@ -1,0 +1,6 @@
+{
+  "name": "Paradox Vault",
+  "description": "A procedural fractal maze and geometric puzzle game with dynamic physics, shifting secret paths, custom power-ups, and hidden achievements.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
