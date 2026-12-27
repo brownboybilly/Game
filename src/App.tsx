@@ -56,7 +56,7 @@ export default function App() {
   };
 
   return (
-    <main className="relative w-screen h-screen overflow-hidden bg-[#0D121A]">
+    <main className="relative w-screen h-screen overflow-hidden bg-[#171310]">
       {/* Isolated live canvas mount */}
       <div className="fixed inset-0 w-full h-full">
         <canvas

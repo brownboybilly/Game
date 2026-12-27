@@ -1,5 +1,4 @@
 import React from 'react';
-import { Volume2, VolumeX, Pause, RotateCcw, Sliders, Trophy } from 'lucide-react';
 import { HudSnapshot, POWERUP_META, PowerUpType } from '../game/types';
 import { PowerUpIcon, SealIcon, ShardIcon, VitalityPip } from './Icons';
 
@@ -53,102 +52,58 @@ export function Hud({
 
           <div className="flex items-baseline gap-4 hud-text-shadow">
             <div>
-              <div className="text-[10px] tracking-[0.14em] uppercase text-[#9AA6B5]">Score</div>
-              <div className="font-mono-tabular text-2xl font-semibold leading-none text-[#F2ECE1]">
+              <div className="text-sm italic text-[#A79A86]">Score</div>
+              <div className="font-display text-3xl font-semibold leading-none text-[#ECE2D0]">
                 {snapshot.score}
               </div>
             </div>
             <div>
-              <div className="text-[10px] tracking-[0.14em] uppercase text-[#9AA6B5]">Sector {snapshot.sector}</div>
-              <div className="text-sm font-medium leading-tight text-[#E4C57E] whitespace-nowrap">
+              <div className="text-sm italic text-[#A79A86]">Sector {snapshot.sector}</div>
+              <div className="text-sm font-medium leading-tight text-[#C8A35F] whitespace-nowrap">
                 {snapshot.biomeName}
               </div>
             </div>
           </div>
 
-          <div className="flex items-center gap-2.5 text-xs text-[#C2C9D4] hud-text-shadow">
+          <div className="flex items-center gap-2.5 text-xs text-[#CFC2AA] hud-text-shadow">
             <span className="inline-flex items-center gap-1">
               <ShardIcon size={12} />
-              <span className="font-mono-tabular text-[#E4C57E]">{snapshot.shardsBank}</span>
+              <span className="font-mono-tabular text-[#C8A35F]">{snapshot.shardsBank}</span>
             </span>
             <span aria-hidden="true">·</span>
             <span>
-              Secrets <span className="font-mono-tabular text-[#F2ECE1]">{snapshot.secretsFound}/{snapshot.secretsTotal}</span>
+              Secrets <span className="font-mono-tabular text-[#ECE2D0]">{snapshot.secretsFound}/{snapshot.secretsTotal}</span>
             </span>
             <span aria-hidden="true">·</span>
             <span className="font-mono-tabular">{formatTime(snapshot.elapsed)}</span>
             <span aria-hidden="true" className="hidden sm:inline">·</span>
-            <span className="hidden sm:inline font-mono-tabular text-[#9AA6B5]">#{snapshot.seedCode}</span>
+            <span className="hidden sm:inline font-mono-tabular text-[#A79A86]">#{snapshot.seedCode}</span>
           </div>
         </div>
 
-        {/* Top-Right: Compact Utility Icon Cluster */}
-        <div className="flex items-center gap-1.5 pointer-events-auto">
-          <button
-            type="button"
-            tabIndex={-1}
-            aria-label="Custom Power-Ups"
-            title="Custom Power-Ups"
-            onClick={(e) => {
-              e.currentTarget.blur();
-              onOpenForge();
-            }}
-            className="w-9 h-9 flex items-center justify-center bg-[#101620]/90 border border-[#C9A255]/30 text-[#E4C57E] hover:border-[#E4C57E] hover:bg-[#192231] transition-colors rounded-sm cursor-pointer"
-          >
-            <Sliders className="w-4 h-4" />
-          </button>
-          <button
-            type="button"
-            tabIndex={-1}
-            aria-label="Achievements"
-            title="Achievements"
-            onClick={(e) => {
-              e.currentTarget.blur();
-              onOpenAchievements();
-            }}
-            className="w-9 h-9 flex items-center justify-center bg-[#101620]/90 border border-[#C9A255]/30 text-[#E4C57E] hover:border-[#E4C57E] hover:bg-[#192231] transition-colors rounded-sm cursor-pointer"
-          >
-            <Trophy className="w-4 h-4" />
-          </button>
-          <button
-            type="button"
-            tabIndex={-1}
-            aria-label={snapshot.muted ? 'Unmute audio' : 'Mute audio'}
-            title={snapshot.muted ? 'Unmute [M]' : 'Mute [M]'}
-            onClick={(e) => {
-              e.currentTarget.blur();
-              onToggleMute();
-            }}
-            className="w-9 h-9 flex items-center justify-center bg-[#101620]/90 border border-[#C9A255]/30 text-[#F2ECE1] hover:border-[#E4C57E] hover:bg-[#192231] transition-colors rounded-sm cursor-pointer"
-          >
-            {snapshot.muted ? <VolumeX className="w-4 h-4" /> : <Volume2 className="w-4 h-4" />}
-          </button>
-          <button
-            type="button"
-            tabIndex={-1}
-            aria-label="Restart sector"
-            title="Restart Sector [R]"
-            onClick={(e) => {
-              e.currentTarget.blur();
-              onRestart();
-            }}
-            className="w-9 h-9 flex items-center justify-center bg-[#101620]/90 border border-[#C9A255]/30 text-[#F2ECE1] hover:border-[#E4C57E] hover:bg-[#192231] transition-colors rounded-sm cursor-pointer"
-          >
-            <RotateCcw className="w-4 h-4" />
-          </button>
-          <button
-            type="button"
-            tabIndex={-1}
-            aria-label="Pause game"
-            title="Pause [P / Esc]"
-            onClick={(e) => {
-              e.currentTarget.blur();
-              onPause();
-            }}
-            className="w-9 h-9 flex items-center justify-center bg-[#101620]/90 border border-[#C9A255]/30 text-[#F2ECE1] hover:border-[#E4C57E] hover:bg-[#192231] transition-colors rounded-sm cursor-pointer"
-          >
-            <Pause className="w-4 h-4" />
-          </button>
+        {/* Top-Right: plain words, no icon squares */}
+        <div className="flex items-baseline gap-1 pointer-events-auto hud-text-shadow text-[15px]">
+          {[
+            { label: 'Loadout', title: 'Loadout', action: onOpenForge },
+            { label: 'Records', title: 'Records', action: onOpenAchievements },
+            { label: snapshot.muted ? 'Sound off' : 'Sound on', title: snapshot.muted ? 'Unmute [M]' : 'Mute [M]', action: onToggleMute },
+            { label: 'Restart', title: 'Restart sector [R]', action: onRestart },
+            { label: 'Pause', title: 'Pause [P / Esc]', action: onPause },
+          ].map((item, i) => (
+            <span key={item.label} className="flex items-baseline">
+              {i > 0 && <span aria-hidden="true" className="px-1 text-[#A9824A]/70">/</span>}
+              <button
+                type="button"
+                tabIndex={-1}
+                title={item.title}
+                aria-label={item.title}
+                onClick={(e) => { e.currentTarget.blur(); item.action(); }}
+                className="text-link px-1 py-1 text-[#ECE2D0] cursor-pointer whitespace-nowrap"
+              >
+                {item.label}
+              </button>
+            </span>
+          ))}
         </div>
       </div>
 
@@ -156,29 +111,29 @@ export function Hud({
       {snapshot.recentToast && (
         <div
           role="status"
-          className="fixed top-5 left-1/2 animate-toast pointer-events-none z-20 px-5 py-2.5 plate-panel rounded-sm flex flex-col items-center text-center min-w-[240px]"
+          className="fixed top-5 left-1/2 animate-toast pointer-events-none z-20 px-5 py-2.5 plate-panel rounded-none flex flex-col items-center text-center min-w-[240px]"
         >
           <span
-            className="text-[10px] tracking-[0.16em] uppercase font-semibold"
+            className="text-sm italic"
             style={{
               color:
                 snapshot.recentToast.kind === 'achievement'
-                  ? '#E4C57E'
+                  ? '#C8A35F'
                   : snapshot.recentToast.kind === 'puzzle'
-                  ? '#59C2B5'
-                  : '#7DD3C8',
+                  ? '#6FA292'
+                  : '#8FB8A6',
             }}
           >
             {snapshot.recentToast.kind === 'achievement'
-              ? 'Achievement Unlocked'
+              ? 'Record entered'
               : snapshot.recentToast.kind === 'puzzle'
-              ? 'Vault Status'
+              ? 'Vault'
               : 'Secret Found'}
           </span>
-          <span className="font-display text-sm font-semibold text-[#F2ECE1] mt-0.5">
+          <span className="font-display text-base font-semibold text-[#ECE2D0] mt-0.5">
             {snapshot.recentToast.title}
           </span>
-          <span className="text-[11px] text-[#AEB7C4]">{snapshot.recentToast.subtitle}</span>
+          <span className="text-[11px] text-[#B8AB94]">{snapshot.recentToast.subtitle}</span>
         </div>
       )}
 
@@ -202,20 +157,20 @@ export function Hud({
                 }}
                 title={`${meta.name} [${meta.key}] — ${meta.effect}`}
                 aria-label={`${meta.name}, ${count} charges`}
-                className={`relative flex items-center gap-2 px-2.5 py-2 rounded-sm border transition-colors cursor-pointer ${
+                className={`btn-plate relative flex items-center gap-2 px-3 py-2 cursor-pointer ${
                   activeTime > 0
-                    ? 'bg-[#192834]/95 border-[#E4C57E]'
+                    ? 'bg-[#26302A]/95 border-[#C8A35F]'
                     : disabled
-                    ? 'bg-[#0E131B]/75 border-[#C9A255]/15 opacity-55 cursor-not-allowed'
-                    : 'bg-[#101620]/90 border-[#C9A255]/30 hover:border-[#E4C57E] hover:bg-[#192231]'
+                    ? 'bg-[#1C1611]/75 border-[#A9824A]/15 opacity-55 cursor-not-allowed'
+                    : 'bg-[#211A14]/90 border-[#A9824A]/30 hover:border-[#C8A35F] hover:bg-[#2B2118]'
                 }`}
               >
                 <PowerUpIcon kind={kind} size={20} />
                 <div className="flex flex-col items-start leading-tight">
-                  <span className="hidden sm:inline text-[11px] font-medium text-[#F2ECE1] whitespace-nowrap">
+                  <span className="hidden sm:inline text-[11px] font-medium text-[#ECE2D0] whitespace-nowrap">
                     {meta.name.split(' ')[0]}
                   </span>
-                  <span className="font-mono-tabular text-[10px] text-[#AEB7C4]">
+                  <span className="font-mono-tabular text-[10px] text-[#B8AB94]">
                     {activeTime > 0 ? `${activeTime.toFixed(1)}s` : `[${meta.key}] ×${count}`}
                   </span>
                 </div>
@@ -231,14 +186,14 @@ export function Hud({
               onDash();
             }}
             aria-label={`Dash, ${snapshot.dashCharges} of ${snapshot.maxDashCharges} ready`}
-            className="flex flex-col items-start justify-center px-3 py-2 rounded-sm bg-[#101620]/90 border border-[#C9A255]/30 hover:border-[#E4C57E] transition-colors cursor-pointer min-w-[66px]"
+            className="btn-plate flex flex-col items-start justify-center px-3 py-2 bg-[#211A14]/92 cursor-pointer min-w-[72px]"
           >
-            <span className="text-[11px] font-medium text-[#E4C57E] leading-tight">
-              Dash <span className="font-mono-tabular text-[#F2ECE1]">{snapshot.dashCharges}/{snapshot.maxDashCharges}</span>
+            <span className="text-[11px] font-medium text-[#C8A35F] leading-tight">
+              Dash <span className="font-mono-tabular text-[#ECE2D0]">{snapshot.dashCharges}/{snapshot.maxDashCharges}</span>
             </span>
-            <div className="w-full h-1 bg-[#243040] mt-1 overflow-hidden rounded-full">
+            <div className="w-full h-1 bg-[#3A2E20] mt-1 overflow-hidden rounded-none">
               <div
-                className="h-full bg-[#E4C57E] transition-transform duration-100 origin-left"
+                className="h-full bg-[#C8A35F] transition-transform duration-100 origin-left"
                 style={{ transform: `scaleX(${snapshot.dashCooldownPct})` }}
               />
             </div>
@@ -247,7 +202,7 @@ export function Hud({
 
         {/* Near-interaction micro prompt (above minimap area on desktop) */}
         {snapshot.nearInteractLabel && (
-          <div className="hidden sm:block text-xs font-medium text-[#E4C57E] hud-text-shadow pb-28">
+          <div className="hidden sm:block text-xs font-medium text-[#C8A35F] hud-text-shadow pb-28">
             {snapshot.nearInteractLabel}
           </div>
         )}

@@ -95,7 +95,7 @@ export class GameEngine {
         size: 3,
         life: 0,
         maxLife: 1,
-        color: '#E4C57E',
+        color: '#C8A35F',
         shape: 'dot',
       });
     }
@@ -106,7 +106,7 @@ export class GameEngine {
         y: 0,
         vy: -32,
         text: '',
-        color: '#F2ECE1',
+        color: '#ECE2D0',
         life: 0,
         maxLife: 1,
       });
@@ -530,25 +530,25 @@ export class GameEngine {
       this.player.activeEffects.phase = dur;
       this.player.phasedWallIds.clear();
       this.sound.playPhaseShift();
-      this.spawnBurst(this.player.x, this.player.y, '#7DD3C8', 14, 'diamond');
-      this.spawnCallout(this.player.x, this.player.y - 24, 'PHASE SHIFT', '#7DD3C8');
+      this.spawnBurst(this.player.x, this.player.y, '#8FB8A6', 14, 'diamond');
+      this.spawnCallout(this.player.x, this.player.y - 24, 'Phase shift', '#8FB8A6');
     } else if (kind === 'echo') {
       const maxR = 390 * (boon === 'wide_echo' ? 1.55 : 1);
       this.echoWaves.push({ x: this.player.x, y: this.player.y, radius: 18, maxRadius: maxR, alpha: 0.95 });
       this.player.activeEffects.echo = 3.2;
       this.sound.playEchoPulse();
-      this.spawnCallout(this.player.x, this.player.y - 24, 'ECHO PULSE', '#E4C57E');
+      this.spawnCallout(this.player.x, this.player.y - 24, 'Echo pulse', '#C8A35F');
     } else if (kind === 'chrono') {
       const dur = Math.max(2.0, meta.duration - (boon === 'wide_echo' ? 0.8 : 0));
       this.player.activeEffects.chrono = dur;
       this.sound.playPhaseShift();
-      this.spawnBurst(this.player.x, this.player.y, '#9AB8E8', 16, 'ring');
-      this.spawnCallout(this.player.x, this.player.y - 24, 'CHRONO SLOW', '#9AB8E8');
+      this.spawnBurst(this.player.x, this.player.y, '#97A08F', 16, 'ring');
+      this.spawnCallout(this.player.x, this.player.y - 24, 'Chrono slow', '#97A08F');
     } else if (kind === 'anchor') {
       this.player.activeEffects.anchor = meta.duration;
       this.sound.playPickup(false);
-      this.spawnBurst(this.player.x, this.player.y, '#D98E67', 14, 'dot');
-      this.spawnCallout(this.player.x, this.player.y - 24, 'FLUX ANCHOR', '#D98E67');
+      this.spawnBurst(this.player.x, this.player.y, '#BE7A52', 14, 'dot');
+      this.spawnCallout(this.player.x, this.player.y - 24, 'Flux anchor', '#BE7A52');
     }
     this.emitSnapshot(true);
   }
@@ -583,7 +583,7 @@ export class GameEngine {
     this.player.squashY = 0.78;
     this.trauma = Math.min(1, this.trauma + 0.14);
     this.sound.playDash();
-    this.spawnBurst(this.player.x, this.player.y, '#E4C57E', 10, 'diamond');
+    this.spawnBurst(this.player.x, this.player.y, '#C8A35F', 10, 'diamond');
     this.emitSnapshot(true);
   }
 
@@ -604,7 +604,7 @@ export class GameEngine {
     if (!mirror) return;
     mirror.angle += mirror.stepAngle;
     this.sound.playRotateMirror();
-    this.spawnBurst(mirror.x, mirror.y, '#E4C57E', 7, 'dot');
+    this.spawnBurst(mirror.x, mirror.y, '#C8A35F', 7, 'dot');
     const solvedNow = solvePrismBeam(puzzle, this.level.walls);
     if (solvedNow && !puzzle.solved) {
       puzzle.solved = true;
@@ -612,8 +612,8 @@ export class GameEngine {
       this.trauma = Math.min(1, this.trauma + 0.3);
       this.hitstopTimer = 0.045;
       this.sound.playPuzzleSolved();
-      this.spawnBurst(puzzle.receptor.x, puzzle.receptor.y, '#59C2B5', 22, 'diamond');
-      this.spawnCallout(puzzle.receptor.x, puzzle.receptor.y - 26, 'PRISM ALIGNED +300', '#59C2B5');
+      this.spawnBurst(puzzle.receptor.x, puzzle.receptor.y, '#6FA292', 22, 'diamond');
+      this.spawnCallout(puzzle.receptor.x, puzzle.receptor.y - 26, 'PRISM ALIGNED +300', '#6FA292');
       if (puzzle.solveTimer <= 8.0) {
         this.unlockAchievement('prism_virtuoso');
       }
@@ -627,7 +627,7 @@ export class GameEngine {
     const allOrb = this.level.orbPuzzles.every((o) => o.solved);
     if (allPrism && allOrb && !this.level.exitOpen) {
       this.level.exitOpen = true;
-      this.spawnCallout(this.player.x, this.player.y - 44, 'EXIT GATE OPENED', '#59C2B5');
+      this.spawnCallout(this.player.x, this.player.y - 44, 'Exit gate open', '#6FA292');
       this.toast = {
         title: 'Vault Seal Broken',
         subtitle: 'Reach the glowing Exit portal to descend.',
@@ -890,8 +890,8 @@ export class GameEngine {
             this.hitstopTimer = 0.04;
             this.trauma = Math.min(1, this.trauma + 0.32);
             this.sound.playSecretBreak();
-            this.spawnBurst((w.x1 + w.x2) * 0.5, (w.y1 + w.y2) * 0.5, '#E4C57E', 24, 'diamond');
-            this.spawnCallout((w.x1 + w.x2) * 0.5, (w.y1 + w.y2) * 0.5 - 12, 'SECRET PASSAGE', '#E4C57E');
+            this.spawnBurst((w.x1 + w.x2) * 0.5, (w.y1 + w.y2) * 0.5, '#C8A35F', 24, 'diamond');
+            this.spawnCallout((w.x1 + w.x2) * 0.5, (w.y1 + w.y2) * 0.5 - 12, 'Secret passage', '#C8A35F');
             this.unlockAchievement('first_fracture');
             if (wasRevealed) {
               this.unlockAchievement('echo_seeker');
@@ -924,7 +924,7 @@ export class GameEngine {
           p.squashX = 0.84;
           p.squashY = 1.18;
           this.sound.playWallBump(impact);
-          this.spawnBurst(hit.cx, hit.cy, '#E4C57E', 4, 'dot');
+          this.spawnBurst(hit.cx, hit.cy, '#C8A35F', 4, 'dot');
         }
       }
     }
@@ -940,8 +940,8 @@ export class GameEngine {
         sec.discovered = true;
         this.score += 180;
         this.sound.playPickup(false);
-        this.spawnBurst(sec.center.x, sec.center.y, '#59C2B5', 18, 'diamond');
-        this.spawnCallout(sec.center.x, sec.center.y - 24, 'ALCOVE DISCOVERED +180', '#59C2B5');
+        this.spawnBurst(sec.center.x, sec.center.y, '#6FA292', 18, 'diamond');
+        this.spawnCallout(sec.center.x, sec.center.y - 24, 'ALCOVE DISCOVERED +180', '#6FA292');
         const allFound = this.level.secrets.every((s) => s.discovered);
         if (allFound) {
           this.unlockAchievement('shadow_cartographer');
@@ -955,8 +955,8 @@ export class GameEngine {
           p.vx = 0;
           p.vy = 0;
           this.sound.playPhaseShift();
-          this.spawnBurst(p.x, p.y, '#E4C57E', 22, 'ring');
-          this.spawnCallout(p.x, p.y - 28, 'WARP SHORTCUT', '#E4C57E');
+          this.spawnBurst(p.x, p.y, '#C8A35F', 22, 'ring');
+          this.spawnCallout(p.x, p.y - 28, 'Warp shortcut', '#C8A35F');
         }
       }
     }
@@ -1003,7 +1003,7 @@ export class GameEngine {
         p.bumperChainTimes.push(this.worldTime);
         p.bumperChainTimes = p.bumperChainTimes.filter((t) => this.worldTime - t <= 2.5);
         this.sound.playBumper(p.bumperChainTimes.length);
-        this.spawnBurst(b.x + nx * b.radius, b.y + ny * b.radius, '#E4C57E', 10, 'diamond');
+        this.spawnBurst(b.x + nx * b.radius, b.y + ny * b.radius, '#C8A35F', 10, 'diamond');
         if (canTriggerBumperChain(p.bumperChainTimes, this.worldTime, 2.5)) {
           this.unlockAchievement('pinball_architect');
         }
@@ -1103,8 +1103,8 @@ export class GameEngine {
         this.hitstopTimer = 0.04;
         this.trauma = Math.min(1, this.trauma + 0.25);
         this.sound.playPuzzleSolved();
-        this.spawnBurst(op.socketPos.x, op.socketPos.y, '#59C2B5', 20, 'diamond');
-        this.spawnCallout(op.socketPos.x, op.socketPos.y - 26, 'SEAL LOCKED +250', '#59C2B5');
+        this.spawnBurst(op.socketPos.x, op.socketPos.y, '#6FA292', 20, 'diamond');
+        this.spawnCallout(op.socketPos.x, op.socketPos.y - 26, 'SEAL LOCKED +250', '#6FA292');
         if (op.wasPushed && op.lastPushDistance >= 140) {
           this.unlockAchievement('orb_whisperer');
         }
@@ -1133,8 +1133,8 @@ export class GameEngine {
           this.save.shardsBank += 1;
           persistSave(this.save);
           this.sound.playPickup(true);
-          this.spawnBurst(item.x, item.y, '#E4C57E', 10, 'diamond');
-          this.spawnCallout(item.x, item.y - 16, '+1 SHARD', '#E4C57E');
+          this.spawnBurst(item.x, item.y, '#C8A35F', 10, 'diamond');
+          this.spawnCallout(item.x, item.y - 16, '+1 SHARD', '#C8A35F');
         } else {
           p.inventory[item.kind] += 1;
           this.score += 100;
@@ -1157,8 +1157,8 @@ export class GameEngine {
           const my = (w.y1 + w.y2) * 0.5;
           if (Math.hypot(mx - wave.x, my - wave.y) <= wave.radius) {
             w.revealed = true;
-            this.spawnBurst(mx, my, '#E4C57E', 10, 'dot');
-            this.spawnCallout(mx, my - 12, 'FRACTURE DETECTED', '#E4C57E');
+            this.spawnBurst(mx, my, '#C8A35F', 10, 'dot');
+            this.spawnCallout(mx, my - 12, 'Fracture found', '#C8A35F');
           }
         }
       }
@@ -1232,8 +1232,8 @@ export class GameEngine {
     this.hitstopTimer = 0.055;
     this.trauma = Math.min(1, this.trauma + 0.55);
     this.sound.playDamage();
-    this.spawnBurst(p.x, p.y, '#D95D43', 18, 'diamond');
-    this.spawnCallout(p.x, p.y - 26, `-${amount} INTEGRITY`, '#D95D43');
+    this.spawnBurst(p.x, p.y, '#B6533C', 18, 'diamond');
+    this.spawnCallout(p.x, p.y - 26, `-${amount} INTEGRITY`, '#B6533C');
 
     if (p.hp <= 0) {
       if (this.score > this.save.bestScore) {

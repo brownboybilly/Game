@@ -1,5 +1,4 @@
 import React from 'react';
-import { Sliders, Trophy } from 'lucide-react';
 import { TitleEmblem } from './Icons';
 
 interface TitleScreenProps {
@@ -22,70 +21,80 @@ export function TitleScreen({
   onOpenAchievements,
 }: TitleScreenProps) {
   return (
-    <div className="fixed inset-0 z-20 flex flex-col items-center justify-between px-6 py-10 pointer-events-none">
-      {/* Subtle scrim strictly behind centered focal lockup (no backdrop-blur over live canvas) */}
+    <div className="fixed inset-0 z-20 pointer-events-none">
+      {/* Scrim weighted to the left, where the title sits. The maze
+          stays visible on the right instead of being centred behind text. */}
       <div
         className="pointer-events-none fixed inset-0"
         style={{
           background:
-            'radial-gradient(circle at 50% 48%, rgba(10,14,22,0.78) 0%, rgba(10,14,22,0.48) 44%, rgba(10,14,22,0.72) 100%)',
+            'linear-gradient(90deg, rgba(16,12,9,0.88) 0%, rgba(16,12,9,0.62) 42%, rgba(16,12,9,0.18) 78%, rgba(16,12,9,0.34) 100%)',
         }}
       />
 
-      <div className="relative z-10 h-6" />
+      <div className="relative z-10 flex h-full flex-col justify-between px-6 py-8 sm:pl-[9vw] sm:pr-10 sm:py-12">
+        <div className="pointer-events-auto max-w-md">
+          <div className="flex items-end gap-4">
+            <TitleEmblem />
+            <p className="pb-1 text-sm italic text-[#B8AB94] hud-text-shadow">
+              Plate I
+              <br />
+              a fractal maze, in sectors
+            </p>
+          </div>
 
-      <div className="relative z-10 flex flex-col items-center pointer-events-auto">
-        <TitleEmblem />
+          <h1 className="font-display mt-7 text-[#ECE2D0] hud-text-shadow leading-[0.92]">
+            <span className="block text-5xl sm:text-7xl font-semibold tracking-[0.01em]">Paradox</span>
+            <span className="block text-5xl sm:text-7xl font-normal italic text-[#C8A35F]">Vault</span>
+          </h1>
 
-        <div className="mt-8 flex flex-col sm:flex-row items-center gap-3">
+          <div className="mt-5 h-px w-56 bg-[#A9824A]/70" />
+          <p className="mt-4 max-w-sm text-[15px] leading-snug text-[#D8CCB4] hud-text-shadow">
+            Find the seals, mind the pendulums, and get out before the
+            geometry notices you.
+          </p>
+
           <button
             type="button"
             data-start="true"
             onClick={onStart}
-            className="min-w-[180px] px-8 py-3.5 text-sm font-semibold tracking-[0.14em] uppercase text-[#0E131B] bg-[#E4C57E] hover:bg-[#F0D594] transition-colors cursor-pointer rounded-sm shadow-[0_6px_26px_rgba(228,197,126,0.28)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#F2ECE1] whitespace-nowrap"
+            className="btn-primary mt-8 min-w-[210px] px-7 py-3 text-left text-lg font-semibold cursor-pointer"
           >
-            Enter Maze
+            Descend <span aria-hidden="true" className="float-right pl-8">→</span>
           </button>
-        </div>
 
-        <div className="mt-4 flex items-center gap-6 text-xs font-medium tracking-wide text-[#D5CEBF]">
-          <button
-            type="button"
-            onClick={onOpenForge}
-            className="flex items-center gap-1.5 py-2 px-1 hover:text-[#E4C57E] transition-colors cursor-pointer focus-visible:outline-2 focus-visible:outline-[#E4C57E] whitespace-nowrap"
-          >
-            <Sliders className="w-3.5 h-3.5" />
-            <span>Custom Power-Ups</span>
-          </button>
-          <span aria-hidden="true" className="text-[#C9A255]/45">·</span>
-          <button
-            type="button"
-            onClick={onOpenAchievements}
-            className="flex items-center gap-1.5 py-2 px-1 hover:text-[#E4C57E] transition-colors cursor-pointer focus-visible:outline-2 focus-visible:outline-[#E4C57E] whitespace-nowrap"
-          >
-            <Trophy className="w-3.5 h-3.5" />
-            <span>
-              Achievements <span className="font-mono-tabular">{achievementsUnlocked}/{achievementsTotal}</span>
-            </span>
-          </button>
-        </div>
-
-        {bestScore > 0 && (
-          <div className="mt-6 flex items-center gap-3 text-xs text-[#9AA6B5]">
-            <span>
-              Best <strong className="font-mono-tabular text-[#E4C57E] font-medium">{bestScore}</strong>
-            </span>
-            <span aria-hidden="true">·</span>
-            <span>
-              Deepest <strong className="font-mono-tabular text-[#F2ECE1] font-medium">Sector {deepestSector}</strong>
-            </span>
+          <div className="mt-7 w-64">
+            <button
+              type="button"
+              onClick={onOpenForge}
+              className="ledger-row flex w-full items-baseline justify-between py-2 text-left text-[15px] text-[#ECE2D0] cursor-pointer hud-text-shadow"
+            >
+              <span>Loadout</span>
+              <span className="text-sm italic text-[#A79A86]">boon, sigil, charges</span>
+            </button>
+            <button
+              type="button"
+              onClick={onOpenAchievements}
+              className="ledger-row flex w-full items-baseline justify-between py-2 text-left text-[15px] text-[#ECE2D0] cursor-pointer hud-text-shadow"
+            >
+              <span>Records</span>
+              <span className="text-sm italic text-[#A79A86]">
+                {achievementsUnlocked} of {achievementsTotal} entered
+              </span>
+            </button>
           </div>
-        )}
-      </div>
 
-      {/* Single flat borderless control hint line in bottom safe margin */}
-      <div className="relative z-10 text-xs tracking-wide text-[#AEB7C4] hud-text-shadow text-center">
-        Drag / WASD Move · Space Dash · Tap / E Mirror · 1–4 Power-Ups · Esc Pause
+          {bestScore > 0 && (
+            <p className="mt-6 text-sm italic text-[#A79A86] hud-text-shadow">
+              Best score {bestScore}, deepest sector {deepestSector}.
+            </p>
+          )}
+        </div>
+
+        <p className="text-sm italic text-[#B8AB94] hud-text-shadow">
+          Drag or WASD to move. Space to dash. Tap or E for mirrors.
+          Keys 1 to 4 spend a charge. Esc pauses.
+        </p>
       </div>
     </div>
   );

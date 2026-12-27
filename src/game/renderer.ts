@@ -225,7 +225,7 @@ function getStaticPlateCanvas(level: MazeLevel): HTMLCanvasElement {
   off.height = level.height;
   const octx = off.getContext('2d');
   if (octx) {
-    octx.fillStyle = 'rgba(20, 27, 38, 0.56)';
+    octx.fillStyle = 'rgba(36, 28, 20, 0.56)';
     octx.fillRect(0, 0, level.width, level.height);
 
     // Subtle cell checkerboard + drafting chamber tints
@@ -235,7 +235,7 @@ function getStaticPlateCanvas(level: MazeLevel): HTMLCanvasElement {
         octx.fillRect(cell.x, cell.y, level.cellSize, level.cellSize);
       }
       if (cell.isPuzzleHall) {
-        octx.fillStyle = 'rgba(216, 180, 100, 0.045)';
+        octx.fillStyle = 'rgba(184, 148, 84, 0.045)';
         octx.fillRect(cell.x, cell.y, level.cellSize, level.cellSize);
       }
     }
@@ -256,7 +256,7 @@ function getStaticPlateCanvas(level: MazeLevel): HTMLCanvasElement {
     octx.stroke();
 
     // Subtle cell corner registration crosses (authentic drafting plate aesthetic)
-    octx.strokeStyle = 'rgba(201, 162, 85, 0.12)';
+    octx.strokeStyle = 'rgba(169, 130, 74, 0.12)';
     octx.beginPath();
     for (let r = 0; r <= level.rows; r++) {
       for (let c = 0; c <= level.cols; c++) {
@@ -330,7 +330,7 @@ export function renderFrame(
   // Subtle highlight for discovered secret alcoves
   for (const cell of level.cells) {
     if (cell.isSecret && cell.visited) {
-      ctx.fillStyle = 'rgba(62, 168, 156, 0.08)';
+      ctx.fillStyle = 'rgba(79, 138, 125, 0.08)';
       ctx.fillRect(cell.x, cell.y, level.cellSize, level.cellSize);
     }
   }
@@ -340,7 +340,7 @@ export function renderFrame(
     ctx.save();
     ctx.translate(pp.roomCenter.x, pp.roomCenter.y);
     ctx.rotate(time * 0.08);
-    ctx.strokeStyle = 'rgba(228, 197, 126, 0.16)';
+    ctx.strokeStyle = 'rgba(200, 163, 95, 0.16)';
     ctx.lineWidth = 1.2;
     ctx.setLineDash([6, 10]);
     ctx.beginPath();
@@ -382,7 +382,7 @@ export function renderFrame(
 
   // 5. Spawn Ring & Exit Vault Portal
   ctx.save();
-  ctx.strokeStyle = 'rgba(242, 236, 225, 0.24)';
+  ctx.strokeStyle = 'rgba(236, 226, 208, 0.24)';
   ctx.lineWidth = 1.2;
   ctx.beginPath();
   ctx.arc(level.spawn.x, level.spawn.y, 28, 0, Math.PI * 2);
@@ -391,7 +391,7 @@ export function renderFrame(
 
   // Exit Vault Portal
   ctx.save();
-  const exitColor = level.exitOpen ? '#59C2B5' : '#D95D43';
+  const exitColor = level.exitOpen ? '#6FA292' : '#B6533C';
   const exitRgb = level.exitOpen ? '89, 194, 181' : '217, 93, 67';
   ctx.fillStyle = `rgba(${exitRgb}, ${level.exitOpen ? 0.14 : 0.08})`;
   ctx.beginPath();
@@ -418,15 +418,15 @@ export function renderFrame(
   );
   ctx.stroke();
 
-  ctx.fillStyle = level.exitOpen ? 'rgba(89, 194, 181, 0.25)' : 'rgba(20, 14, 16, 0.7)';
+  ctx.fillStyle = level.exitOpen ? 'rgba(111, 162, 146, 0.25)' : 'rgba(30, 20, 16, 0.7)';
   ctx.beginPath();
   ctx.arc(level.exit.x, level.exit.y, 13, 0, Math.PI * 2);
   ctx.fill();
 
-  ctx.fillStyle = '#F2ECE1';
-  ctx.font = '600 10px "DM Sans", sans-serif';
+  ctx.fillStyle = '#ECE2D0';
+  ctx.font = 'italic 500 10px \"Newsreader\", Georgia, serif';
   ctx.textAlign = 'center';
-  ctx.fillText(level.exitOpen ? 'EXIT OPEN' : 'LOCKED', level.exit.x, level.exit.y + level.exitRadius + 16);
+  ctx.fillText(level.exitOpen ? 'Exit open' : 'Locked', level.exit.x, level.exit.y + level.exitRadius + 16);
   ctx.restore();
 
   // Secret Warp Shortcut inside deepest secret alcove (Sector >= 2)
@@ -434,29 +434,29 @@ export function renderFrame(
     const warpSec = level.secrets.find((s) => s.hasWarp);
     if (warpSec && warpSec.discovered) {
       ctx.save();
-      ctx.strokeStyle = '#E4C57E';
+      ctx.strokeStyle = '#C8A35F';
       ctx.lineWidth = 1.8;
       ctx.beginPath();
       ctx.arc(warpSec.center.x, warpSec.center.y + 58, 16, 0, Math.PI * 2);
       ctx.stroke();
-      ctx.fillStyle = 'rgba(228, 197, 126, 0.22)';
+      ctx.fillStyle = 'rgba(200, 163, 95, 0.22)';
       ctx.fill();
-      ctx.fillStyle = '#E4C57E';
-      ctx.font = '600 9px "DM Sans", sans-serif';
+      ctx.fillStyle = '#C8A35F';
+      ctx.font = 'italic 500 9px \"Newsreader\", Georgia, serif';
       ctx.textAlign = 'center';
-      ctx.fillText('WARP', warpSec.center.x, warpSec.center.y + 84);
+      ctx.fillText('Warp', warpSec.center.x, warpSec.center.y + 84);
       ctx.restore();
     }
   }
 
   // 6. Orb Socket Puzzles (socket + tether + movable physics orb)
   for (const op of level.orbPuzzles) {
-    const col = op.solved ? '#59C2B5' : '#E4C57E';
+    const col = op.solved ? '#6FA292' : '#C8A35F';
     const sides = op.shape === 'triangle' ? 3 : op.shape === 'hex' ? 6 : 4;
 
     if (!op.solved) {
       ctx.save();
-      ctx.strokeStyle = 'rgba(228, 197, 126, 0.28)';
+      ctx.strokeStyle = 'rgba(200, 163, 95, 0.28)';
       ctx.lineWidth = 1.4;
       ctx.setLineDash([5, 6]);
       ctx.beginPath();
@@ -468,7 +468,7 @@ export function renderFrame(
 
     // Socket glyph
     ctx.save();
-    ctx.fillStyle = op.solved ? 'rgba(89, 194, 181, 0.22)' : 'rgba(228, 197, 126, 0.08)';
+    ctx.fillStyle = op.solved ? 'rgba(111, 162, 146, 0.22)' : 'rgba(200, 163, 95, 0.08)';
     ctx.strokeStyle = col;
     ctx.lineWidth = op.solved ? 2.6 : 1.8;
     drawPolygon(ctx, op.socketPos.x, op.socketPos.y, op.socketRadius, sides, op.solved ? time * 0.4 : 0);
@@ -493,18 +493,18 @@ export function renderFrame(
     );
     if (op.solved) {
       oGrad.addColorStop(0, '#D9FFF9');
-      oGrad.addColorStop(0.55, '#59C2B5');
+      oGrad.addColorStop(0.55, '#6FA292');
       oGrad.addColorStop(1, '#1F5C55');
     } else {
       oGrad.addColorStop(0, '#FFF1D0');
-      oGrad.addColorStop(0.55, '#C9A255');
+      oGrad.addColorStop(0.55, '#A9824A');
       oGrad.addColorStop(1, '#614820');
     }
     ctx.fillStyle = oGrad;
     ctx.beginPath();
     ctx.arc(op.orbPos.x, op.orbPos.y, op.orbRadius, 0, Math.PI * 2);
     ctx.fill();
-    ctx.strokeStyle = '#F2ECE1';
+    ctx.strokeStyle = '#ECE2D0';
     ctx.lineWidth = 1.4;
     drawPolygon(ctx, op.orbPos.x, op.orbPos.y, op.orbRadius * 0.56, sides, time * 0.6);
     ctx.stroke();
@@ -515,8 +515,8 @@ export function renderFrame(
   for (const pp of level.prismPuzzles) {
     // Laser beam segments
     if (pp.beamSegments.length > 0) {
-      const beamCol = pp.solved ? '#59C2B5' : '#E8C574';
-      const beamGlow = pp.solved ? 'rgba(89, 194, 181, 0.28)' : 'rgba(232, 197, 116, 0.26)';
+      const beamCol = pp.solved ? '#6FA292' : '#C8A35F';
+      const beamGlow = pp.solved ? 'rgba(111, 162, 146, 0.28)' : 'rgba(232, 197, 116, 0.26)';
       ctx.save();
       ctx.lineCap = 'round';
       ctx.strokeStyle = beamGlow;
@@ -532,7 +532,7 @@ export function renderFrame(
       ctx.lineWidth = 3.2;
       ctx.stroke();
 
-      ctx.strokeStyle = '#FFFDF7';
+      ctx.strokeStyle = '#F7F0DE';
       ctx.lineWidth = 1.4;
       ctx.stroke();
       ctx.restore();
@@ -542,13 +542,13 @@ export function renderFrame(
     ctx.save();
     ctx.translate(pp.emitter.x, pp.emitter.y);
     ctx.rotate(pp.emitterDir);
-    ctx.fillStyle = '#242D3B';
-    ctx.strokeStyle = '#E4C57E';
+    ctx.fillStyle = '#33291D';
+    ctx.strokeStyle = '#C8A35F';
     ctx.lineWidth = 2;
     drawPolygon(ctx, 0, 0, 17, 6, 0);
     ctx.fill();
     ctx.stroke();
-    ctx.fillStyle = '#FFF3CE';
+    ctx.fillStyle = '#EFE0BC';
     ctx.beginPath();
     ctx.arc(8, 0, 5.5, 0, Math.PI * 2);
     ctx.fill();
@@ -556,17 +556,17 @@ export function renderFrame(
 
     // Receptor crystal
     ctx.save();
-    const recColor = pp.solved ? '#59C2B5' : '#D95D43';
+    const recColor = pp.solved ? '#6FA292' : '#B6533C';
     ctx.strokeStyle = recColor;
-    ctx.fillStyle = pp.solved ? 'rgba(89, 194, 181, 0.28)' : 'rgba(217, 93, 67, 0.14)';
+    ctx.fillStyle = pp.solved ? 'rgba(111, 162, 146, 0.28)' : 'rgba(182, 83, 60, 0.14)';
     ctx.lineWidth = 2.4;
     drawPolygon(ctx, pp.receptor.x, pp.receptor.y, pp.receptorRadius, 4, Math.PI / 4 + (pp.solved ? time * 0.7 : 0));
     ctx.fill();
     ctx.stroke();
-    ctx.fillStyle = pp.solved ? '#E5FFFA' : '#F2ECE1';
-    ctx.font = '600 9px "DM Sans", sans-serif';
+    ctx.fillStyle = pp.solved ? '#DDE8D8' : '#ECE2D0';
+    ctx.font = 'italic 500 9px \"Newsreader\", Georgia, serif';
     ctx.textAlign = 'center';
-    ctx.fillText(pp.solved ? 'ALIGNED' : 'RECEPTOR', pp.receptor.x, pp.receptor.y + pp.receptorRadius + 14);
+    ctx.fillText(pp.solved ? 'Aligned' : 'Receptor', pp.receptor.x, pp.receptor.y + pp.receptorRadius + 14);
     ctx.restore();
 
     // Mirror nodes
@@ -575,14 +575,14 @@ export function renderFrame(
       const isNear = m.id === state.nearMirrorId && !state.isTitle;
       ctx.save();
       // Rotating brass base ring
-      ctx.strokeStyle = isNear ? '#F2ECE1' : 'rgba(201, 162, 85, 0.35)';
+      ctx.strokeStyle = isNear ? '#ECE2D0' : 'rgba(169, 130, 74, 0.35)';
       ctx.lineWidth = isNear ? 2 : 1.2;
       ctx.beginPath();
       ctx.arc(m.x, m.y, 26, 0, Math.PI * 2);
       ctx.stroke();
 
       // Mirror facet bar
-      ctx.strokeStyle = m.lit ? '#FFFDF5' : '#B6C1CF';
+      ctx.strokeStyle = m.lit ? '#F7F0DE' : '#CFC2AA';
       ctx.lineWidth = 6.5;
       ctx.lineCap = 'round';
       ctx.beginPath();
@@ -590,21 +590,21 @@ export function renderFrame(
       ctx.lineTo(seg.x2, seg.y2);
       ctx.stroke();
 
-      ctx.strokeStyle = m.lit ? '#E4C57E' : '#4C5A6E';
+      ctx.strokeStyle = m.lit ? '#C8A35F' : '#5C5142';
       ctx.lineWidth = 2.2;
       ctx.stroke();
 
       // Center pivot pin
-      ctx.fillStyle = '#E4C57E';
+      ctx.fillStyle = '#C8A35F';
       ctx.beginPath();
       ctx.arc(m.x, m.y, 4.5, 0, Math.PI * 2);
       ctx.fill();
 
       if (isNear && !pp.solved) {
-        ctx.fillStyle = '#F2ECE1';
-        ctx.font = '600 10px "JetBrains Mono", monospace';
+        ctx.fillStyle = '#ECE2D0';
+        ctx.font = '600 10px "IBM Plex Mono", monospace';
         ctx.textAlign = 'center';
-        ctx.fillText('[E] / CLICK', m.x, m.y - 34);
+        ctx.fillText('E, or click', m.x, m.y - 34);
       }
       ctx.restore();
     }
@@ -616,13 +616,13 @@ export function renderFrame(
     const scale = 1 + b.flash * 0.24;
     ctx.translate(b.x, b.y);
     ctx.scale(scale, scale);
-    ctx.fillStyle = b.flash > 0.1 ? '#FFF4D8' : '#24313E';
-    ctx.strokeStyle = b.flash > 0.1 ? '#E4C57E' : palette.accent;
+    ctx.fillStyle = b.flash > 0.1 ? '#EFE0BC' : '#33291D';
+    ctx.strokeStyle = b.flash > 0.1 ? '#C8A35F' : palette.accent;
     ctx.lineWidth = 2.4;
     drawPolygon(ctx, 0, 0, b.radius, b.sides, b.rotation + time * 0.2);
     ctx.fill();
     ctx.stroke();
-    ctx.strokeStyle = 'rgba(242, 236, 225, 0.35)';
+    ctx.strokeStyle = 'rgba(236, 226, 208, 0.35)';
     ctx.lineWidth = 1;
     drawPolygon(ctx, 0, 0, b.radius * 0.52, b.sides, b.rotation + time * 0.2);
     ctx.stroke();
@@ -637,19 +637,19 @@ export function renderFrame(
     const iy = item.y + bob;
     ctx.save();
     if (item.kind === 'shard') {
-      ctx.fillStyle = 'rgba(228, 197, 126, 0.2)';
+      ctx.fillStyle = 'rgba(200, 163, 95, 0.2)';
       ctx.beginPath();
       ctx.arc(ix, iy, 15, 0, Math.PI * 2);
       ctx.fill();
-      ctx.fillStyle = '#E4C57E';
-      ctx.strokeStyle = '#FFF9E8';
+      ctx.fillStyle = '#C8A35F';
+      ctx.strokeStyle = '#F4EAD2';
       ctx.lineWidth = 1.4;
       drawPolygon(ctx, ix, iy, 8.5, 4, time * 0.9 + item.bobPhase);
       ctx.fill();
       ctx.stroke();
     } else {
       const meta = POWERUP_META[item.kind];
-      ctx.fillStyle = 'rgba(16, 22, 32, 0.9)';
+      ctx.fillStyle = 'rgba(29, 23, 18, 0.9)';
       ctx.strokeStyle = meta.color;
       ctx.lineWidth = 2.2;
       drawPolygon(ctx, ix, iy, 13, 6, time * 0.5);
@@ -704,14 +704,14 @@ export function renderFrame(
     const nearHint = distPlayer < 135;
 
     if (w.revealed) {
-      ctx.strokeStyle = 'rgba(228, 197, 126, 0.32)';
+      ctx.strokeStyle = 'rgba(200, 163, 95, 0.32)';
       ctx.lineWidth = w.thickness;
       ctx.beginPath();
       ctx.moveTo(w.x1, w.y1);
       ctx.lineTo(w.x2, w.y2);
       ctx.stroke();
 
-      ctx.strokeStyle = '#E4C57E';
+      ctx.strokeStyle = '#C8A35F';
       ctx.lineWidth = 2;
       ctx.setLineDash([8, 6]);
       ctx.beginPath();
@@ -736,8 +736,8 @@ export function renderFrame(
       const mx = (w.x1 + w.x2) * 0.5;
       const my = (w.y1 + w.y2) * 0.5;
       ctx.strokeStyle = nearHint
-        ? 'rgba(228, 197, 126, 0.85)'
-        : 'rgba(201, 162, 85, 0.32)';
+        ? 'rgba(200, 163, 95, 0.85)'
+        : 'rgba(169, 130, 74, 0.32)';
       ctx.lineWidth = 1.4;
       ctx.beginPath();
       ctx.moveTo(mx - 6, my - 5);
@@ -752,7 +752,7 @@ export function renderFrame(
   for (const p of level.pendulums) {
     ctx.save();
     // Swing path telegraph arc
-    ctx.strokeStyle = 'rgba(217, 93, 67, 0.16)';
+    ctx.strokeStyle = 'rgba(182, 83, 60, 0.16)';
     ctx.lineWidth = 1.4;
     ctx.setLineDash([4, 6]);
     ctx.beginPath();
@@ -767,7 +767,7 @@ export function renderFrame(
     ctx.setLineDash([]);
 
     // Rod
-    ctx.strokeStyle = 'rgba(201, 162, 85, 0.7)';
+    ctx.strokeStyle = 'rgba(169, 130, 74, 0.7)';
     ctx.lineWidth = 2.6;
     ctx.beginPath();
     ctx.moveTo(p.pivotX, p.pivotY);
@@ -775,15 +775,15 @@ export function renderFrame(
     ctx.stroke();
 
     // Pivot pin
-    ctx.fillStyle = '#E4C57E';
+    ctx.fillStyle = '#C8A35F';
     ctx.beginPath();
     ctx.arc(p.pivotX, p.pivotY, 5, 0, Math.PI * 2);
     ctx.fill();
 
     // Pendulum hazard blade bob
     const chronoTint = player.activeEffects.chrono > 0;
-    ctx.fillStyle = chronoTint ? '#5F7BA6' : palette.hazard;
-    ctx.strokeStyle = '#F2ECE1';
+    ctx.fillStyle = chronoTint ? '#6E7A68' : palette.hazard;
+    ctx.strokeStyle = '#ECE2D0';
     ctx.lineWidth = 1.8;
     drawPolygon(ctx, p.bobX, p.bobY, p.bobRadius, 4, p.currentAngle);
     ctx.fill();
@@ -794,12 +794,12 @@ export function renderFrame(
   // 12. Echo Pulse Expanding Rings & Beacon Line
   for (const wave of state.echoWaves) {
     ctx.save();
-    ctx.strokeStyle = `rgba(228, 197, 126, ${wave.alpha})`;
+    ctx.strokeStyle = `rgba(200, 163, 95, ${wave.alpha})`;
     ctx.lineWidth = 3;
     ctx.beginPath();
     ctx.arc(wave.x, wave.y, wave.radius, 0, Math.PI * 2);
     ctx.stroke();
-    ctx.strokeStyle = `rgba(125, 211, 200, ${wave.alpha * 0.55})`;
+    ctx.strokeStyle = `rgba(143, 184, 166, ${wave.alpha * 0.55})`;
     ctx.lineWidth = 1.4;
     ctx.beginPath();
     ctx.arc(wave.x, wave.y, Math.max(0, wave.radius - 14), 0, Math.PI * 2);
@@ -812,7 +812,7 @@ export function renderFrame(
     if (target) {
       const ang = Math.atan2(target.y - player.y, target.x - player.x);
       ctx.save();
-      ctx.strokeStyle = 'rgba(228, 197, 126, 0.72)';
+      ctx.strokeStyle = 'rgba(200, 163, 95, 0.72)';
       ctx.lineWidth = 2;
       ctx.setLineDash([6, 6]);
       ctx.beginPath();
@@ -830,7 +830,7 @@ export function renderFrame(
       const dist = Math.hypot(state.dragTarget.x - player.x, state.dragTarget.y - player.y);
       if (dist > 10) {
         ctx.save();
-        ctx.strokeStyle = 'rgba(228, 197, 126, 0.45)';
+        ctx.strokeStyle = 'rgba(200, 163, 95, 0.45)';
         ctx.lineWidth = 1.6;
         ctx.setLineDash([5, 5]);
         ctx.beginPath();
@@ -838,12 +838,12 @@ export function renderFrame(
         ctx.lineTo(state.dragTarget.x, state.dragTarget.y);
         ctx.stroke();
         ctx.setLineDash([]);
-        ctx.strokeStyle = 'rgba(228, 197, 126, 0.78)';
+        ctx.strokeStyle = 'rgba(200, 163, 95, 0.78)';
         ctx.lineWidth = 1.6;
         ctx.beginPath();
         ctx.arc(state.dragTarget.x, state.dragTarget.y, 9, 0, Math.PI * 2);
         ctx.stroke();
-        ctx.fillStyle = 'rgba(228, 197, 126, 0.45)';
+        ctx.fillStyle = 'rgba(200, 163, 95, 0.45)';
         ctx.beginPath();
         ctx.arc(state.dragTarget.x, state.dragTarget.y, 2.5, 0, Math.PI * 2);
         ctx.fill();
@@ -853,8 +853,8 @@ export function renderFrame(
 
     for (const tr of player.trail) {
       ctx.fillStyle = tr.phase
-        ? `rgba(125, 211, 200, ${tr.alpha * 0.45})`
-        : `rgba(228, 197, 126, ${tr.alpha * 0.25})`;
+        ? `rgba(143, 184, 166, ${tr.alpha * 0.45})`
+        : `rgba(200, 163, 95, ${tr.alpha * 0.25})`;
       ctx.beginPath();
       ctx.arc(tr.x, tr.y, player.radius * (0.45 + tr.alpha * 0.45), 0, Math.PI * 2);
       ctx.fill();
@@ -865,7 +865,7 @@ export function renderFrame(
 
     // Phase shift ring aura
     if (player.activeEffects.phase > 0) {
-      ctx.strokeStyle = 'rgba(125, 211, 200, 0.85)';
+      ctx.strokeStyle = 'rgba(143, 184, 166, 0.85)';
       ctx.lineWidth = 2;
       ctx.setLineDash([4, 4]);
       ctx.beginPath();
@@ -911,12 +911,12 @@ export function renderFrame(
     ctx.fill();
 
     // Astrolabe inner reticle + directional nose chevron
-    ctx.strokeStyle = '#121821';
+    ctx.strokeStyle = '#1B1510';
     ctx.lineWidth = 1.8;
     ctx.beginPath();
     ctx.arc(0, 0, player.radius * 0.56, 0, Math.PI * 2);
     ctx.stroke();
-    ctx.fillStyle = '#121821';
+    ctx.fillStyle = '#1B1510';
     ctx.beginPath();
     ctx.moveTo(player.radius * 0.78, 0);
     ctx.lineTo(player.radius * 0.28, -4.5);
@@ -952,7 +952,7 @@ export function renderFrame(
   }
 
   // 15. Floating Micro-Callouts
-  ctx.font = '600 12px "DM Sans", sans-serif';
+  ctx.font = 'italic 500 12px \"Newsreader\", Georgia, serif';
   ctx.textAlign = 'center';
   for (const c of state.callouts) {
     if (!c.active) continue;
@@ -970,7 +970,7 @@ export function renderFrame(
 
   // 16. Chrono Slow atmospheric tint + Low-HP subtle peripheral vignette
   if (player.activeEffects.chrono > 0 && !state.isTitle) {
-    ctx.strokeStyle = 'rgba(154, 184, 232, 0.28)';
+    ctx.strokeStyle = 'rgba(151, 160, 143, 0.28)';
     ctx.lineWidth = 10;
     ctx.strokeRect(5, 5, width - 10, height - 10);
   }
@@ -983,8 +983,8 @@ export function renderFrame(
       height * 0.5,
       Math.max(width, height) * 0.72
     );
-    lowGrad.addColorStop(0, 'rgba(217, 93, 67, 0)');
-    lowGrad.addColorStop(1, 'rgba(217, 93, 67, 0.24)');
+    lowGrad.addColorStop(0, 'rgba(182, 83, 60, 0)');
+    lowGrad.addColorStop(1, 'rgba(182, 83, 60, 0.24)');
     ctx.fillStyle = lowGrad;
     ctx.fillRect(0, 0, width, height);
   }
@@ -1019,14 +1019,14 @@ function drawMinimap(
   const my = viewH - mapH - 18;
 
   ctx.save();
-  ctx.fillStyle = 'rgba(13, 18, 26, 0.86)';
-  ctx.strokeStyle = 'rgba(201, 162, 85, 0.32)';
+  ctx.fillStyle = 'rgba(23, 19, 16, 0.86)';
+  ctx.strokeStyle = 'rgba(169, 130, 74, 0.32)';
   ctx.lineWidth = 1;
   ctx.fillRect(mx - 6, my - 6, mapW + 12, mapH + 12);
   ctx.strokeRect(mx - 6, my - 6, mapW + 12, mapH + 12);
 
   // Walls
-  ctx.strokeStyle = 'rgba(201, 162, 85, 0.45)';
+  ctx.strokeStyle = 'rgba(169, 130, 74, 0.45)';
   ctx.lineWidth = 1.2;
   ctx.beginPath();
   for (const w of level.walls) {
@@ -1041,31 +1041,31 @@ function drawMinimap(
   for (const sec of level.secrets) {
     const w = level.walls.find((seg) => seg.id === sec.wallId);
     if (sec.discovered || w?.revealed || w?.broken) {
-      ctx.fillStyle = sec.discovered ? '#59C2B5' : '#E4C57E';
+      ctx.fillStyle = sec.discovered ? '#6FA292' : '#C8A35F';
       ctx.fillRect(mx + sec.center.x * scale - 2.5, my + sec.center.y * scale - 2.5, 5, 5);
     }
   }
 
   // Puzzle diamonds
   for (const pp of level.prismPuzzles) {
-    ctx.fillStyle = pp.solved ? '#59C2B5' : '#E8C574';
+    ctx.fillStyle = pp.solved ? '#6FA292' : '#C8A35F';
     drawPolygon(ctx, mx + pp.roomCenter.x * scale, my + pp.roomCenter.y * scale, 3.6, 4, 0);
     ctx.fill();
   }
   for (const op of level.orbPuzzles) {
-    ctx.fillStyle = op.solved ? '#59C2B5' : '#E8C574';
+    ctx.fillStyle = op.solved ? '#6FA292' : '#C8A35F';
     drawPolygon(ctx, mx + op.roomCenter.x * scale, my + op.roomCenter.y * scale, 3.2, 3, 0);
     ctx.fill();
   }
 
   // Exit beacon
-  ctx.fillStyle = level.exitOpen ? '#59C2B5' : '#D95D43';
+  ctx.fillStyle = level.exitOpen ? '#6FA292' : '#B6533C';
   ctx.beginPath();
   ctx.arc(mx + level.exit.x * scale, my + level.exit.y * scale, 4, 0, Math.PI * 2);
   ctx.fill();
 
   // Player dot
-  ctx.fillStyle = '#F2ECE1';
+  ctx.fillStyle = '#ECE2D0';
   ctx.beginPath();
   ctx.arc(mx + player.x * scale, my + player.y * scale, 3.2, 0, Math.PI * 2);
   ctx.fill();
